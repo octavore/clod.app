@@ -70,8 +70,12 @@ struct UsageFetcher: Sendable {
       throw FetchError.badResponse(String(decoding: data, as: UTF8.self))
     }
 
-    let fiveHour = raw.fiveHour.map { UsageInfo(utilization: $0.utilization, resetsAt: $0.resetsAt) }
-    let sevenDay = raw.sevenDay.map { UsageInfo(utilization: $0.utilization, resetsAt: $0.resetsAt) }
+    let fiveHour = raw.fiveHour.map {
+      UsageInfo(utilization: $0.utilization, resetsAt: $0.resetsAt)
+    }
+    let sevenDay = raw.sevenDay.map {
+      UsageInfo(utilization: $0.utilization, resetsAt: $0.resetsAt)
+    }
     let credits = raw.spend.flatMap { spend -> Credits? in
       guard let used = spend.used, let limit = spend.limit, let percent = spend.percent else {
         return nil

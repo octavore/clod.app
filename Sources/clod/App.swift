@@ -88,6 +88,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     menu.addItem(.separator())
     menu.addItem(NSMenuItem(title: "Refresh", action: #selector(refresh), keyEquivalent: "r"))
     menu.addItem(NSMenuItem(title: "Quit clod", action: #selector(quit), keyEquivalent: "q"))
+
+    menu.addItem(.separator())
+    menu.addItem(disabled("clod \(Self.versionString)"))
   }
 
   private func disabled(_ title: String) -> NSMenuItem {
@@ -111,6 +114,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
       alert.alertStyle = .warning
     }
     alert.runModal()
+  }
+
+  private static var versionString: String {
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "unknown"
+    #if DEBUG
+      return "\(version)-\(BuildInfo.devTag)"
+    #else
+      return version
+    #endif
   }
 
   private func relative(until date: Date) -> String {
