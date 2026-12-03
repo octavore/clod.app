@@ -20,12 +20,12 @@ Download the latest build from the [releases page](https://github.com/octavore/c
 
 ## Develop
 
-Requires macOS 14+, Swift 6, and [strudel](https://github.com/octavore/strudel) for building/signing/packaging.
+Requires macOS 14+, Swift 6, and [crumble](https://github.com/octavore/crumble) for building/signing/packaging.
 
 ```sh
-strudel run               # builds and runs the app
-strudel build --install   # builds and installs to /Applications
-strudel clean
+crumble run               # builds and runs the app
+crumble build --install   # builds and installs to /Applications
+crumble clean
 swift format --in-place --recursive Sources/
 ```
 

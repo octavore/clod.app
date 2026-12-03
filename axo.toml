@@ -2,19 +2,19 @@ project_name = "clod"
 
 [tasks]
 format = "swift format --in-place --recursive Sources"
-clean = "strudel clean"
+clean = "crumble clean"
 
 run = {
-  command = "strudel run",
+  command = ["scripts/gen-build-info.sh", "crumble run --debug"],
   env = { APPLE_SIGNING_IDENTITY = "axo://apple/developer/dev-cert" }
 }
 build = {
-  command = "strudel build",
+  command = ["scripts/gen-build-info.sh", "crumble build --debug"],
   env = { APPLE_SIGNING_IDENTITY = "axo://apple/developer/dev-cert" }
 }
 install = ":build --install"
 release = {
-  command = "strudel release",
+  command = "crumble release",
   env = {
     APPLE_SIGNING_IDENTITY = "axo://apple/developer/developer-app-cert",
     APPLE_API_ISSUER = "axo://apple/app-store-connect/api-issuer-id",
